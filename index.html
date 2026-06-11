@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Predictor Mundial 2026 ⚽</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #050d1a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── FONDO ANIMADO ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, #1a3a6622 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, #FFD70011 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #050d1aee;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #FFD70033;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: #FFD700;
+      text-shadow: 0 0 20px #FFD70066;
+    }
+    .nav-badge {
+      background: linear-gradient(90deg, #FFD700, #FFA500);
+      color: #050d1a;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 70px 20px 50px;
+      overflow: hidden;
+    }
+    .hero-estadio {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1400&q=80') center/cover no-repeat;
+      opacity: 0.07;
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: #FFD70022;
+      border: 1px solid #FFD70055;
+      color: #FFD700;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 10vw, 96px);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: #FFD700; text-shadow: 0 0 30px #FFD70088; }
+    .hero p {
+      font-size: clamp(14px, 2vw, 17px);
+      color: #94a3b8;
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    /* pelota animada */
+    .ball-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      font-size: 28px;
+      animation: floatBalls 3s ease-in-out infinite;
+    }
+    @keyframes floatBalls {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .mi-link { 
+         color: #FFD700; 
+         text-shadow: 0 0 30px #FFD70088; 
+        font-size: clamp(30px, 2vw, 17px);
+        max-width: 560px;
+        }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      border-top: 1px solid #ffffff11;
+      border-bottom: 1px solid #ffffff11;
+      background: #ffffff06;
+      margin-bottom: 0;
+    }
+    .stat-item {
+      padding: 20px 32px;
+      text-align: center;
+      border-right: 1px solid #ffffff11;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 36px;
+      color: #FFD700;
+      line-height: 1;
+    }
+    .stat-label { font-size: 11px; color: #64748b; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+
+    /* ── APP SECTION ── */
+    .app-section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    .app-section-title {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .app-section-title h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+    .app-section-title h2 span { color: #FFD700; }
+    .app-section-title p { color: #64748b; font-size: 13px; margin-top: 6px; }
+
+    /* Marco decorativo del iframe */
+    .app-frame-wrapper {
+      background: linear-gradient(135deg, #FFD70033, #FFA50011, #FFD70033);
+      padding: 3px;
+      border-radius: 22px;
+      box-shadow: 0 0 60px #FFD70022, 0 20px 60px #00000088;
+    }
+    .app-frame-inner {
+      background: #0f172a;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    /* ── AQUÍ VA TU IFRAME ── */
+    .app-iframe {
+      width: 100%;
+      height: 820px;
+      border: none;
+      display: block;
+      border-radius: 20px;
+    }
+
+    /* ── CÓMO FUNCIONA ── */
+    .how-section {
+      position: relative;
+      z-index: 1;
+      padding: 60px 20px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .how-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      letter-spacing: 2px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .how-section h2 span { color: #FFD700; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .step {
+      background: #ffffff06;
+      border: 1px solid #ffffff11;
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+    .step:hover { border-color: #FFD70055; }
+    .step-icon { font-size: 32px; margin-bottom: 12px; }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      color: #FFD700;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .step h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .step p { font-size: 12px; color: #64748b; line-height: 1.6; }
+
+    /* ── DISCLAIMER FOOTER ── */
+    .disclaimer {
+      position: relative;
+      z-index: 1;
+      background: #0a1628;
+      border-top: 1px solid #FFD70022;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .disclaimer p {
+      font-size: 11px;
+      color: #475569;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+    .disclaimer strong { color: #64748b; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      background: #050d1a;
+      border-top: 1px solid #ffffff0a;
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: #334155;
+    }
+    footer span { color: #FFD70055; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">⚽ Predictor Mundial 2026</div>
+    <div class="nav-badge">Impulsado por IA</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-estadio"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">🏆 FIFA World Cup 2026 · USA · México · Canadá</div>
+      <div class="ball-row">⚽ 🏆 ⚽</div>
+      <h1>PREDICTOR<br/><span>MUNDIAL</span><br/>2026</h1>
+      <p>Analiza cualquier partido del Mundial 2026 con inteligencia artificial. Probabilidades, marcadores esperados y el factor clave del partido, todo en segundos.</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">48</div>
+      <div class="stat-label">Selecciones</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">20</div>
+      <div class="stat-label">Variables IA</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Grupos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">16</div>
+      <div class="stat-label">Sedes</div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <section class="app-section">
+    <div class="app-section-title">
+      <h2>🔮 ANALIZA TU <span>PARTIDO</span></h2>
+      <p>Selecciona los equipos, la sede y la fase del torneo para obtener el análisis</p>
+    </div>
+
+    <div class="app-frame-wrapper">
+      <div class="app-frame-inner">
+
+        <!-- ======================================================= -->
+        <!--   PEGA AQUÍ TU CÓDIGO DE INCRUSTACIÓN DE CLAUDE         -->
+        <!--   Ejemplo:                                               -->
+        <!--   <iframe src="https://claude.ai/artifacts/TU-ID"       -->
+        <!--     class="app-iframe"></iframe>                         -->
+        <!-- ======================================================= -->
+
+        <!-- PLACEHOLDER mientras no tienes el iframe -->
+         
+        <div style="width:100%;height:820px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f172a;gap:16px;">
+          <div style="font-size:48px;">⚽</div>
+        <a href="https://claude.ai/public/artifacts/8cdbb84e-eedd-4850-a899-918800c66a0c" class="mi-link" target="_blank">Ir a la App</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="how-section">
+    <h2>¿CÓMO <span>FUNCIONA</span>?</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">🏳️</div>
+        <div class="step-num">PASO 01</div>
+        <h3>Elige los equipos</h3>
+        <p>Selecciona las dos selecciones que se van a enfrentar entre las 48 clasificadas.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🏟️</div>
+        <div class="step-num">PASO 02</div>
+        <h3>Selecciona la sede</h3>
+        <p>Elige la ciudad donde se juega. El clima y la altitud impactan el resultado.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🏆</div>
+        <div class="step-num">PASO 03</div>
+        <h3>Indica la fase</h3>
+        <p>Grupos, octavos, cuartos, semi o final. La presión del torneo cambia todo.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🤖</div>
+        <div class="step-num">PASO 04</div>
+        <h3>Obtén el análisis</h3>
+        <p>La IA analiza 20 variables y te da probabilidades y marcadores esperados.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <p>
+      ⚠️ <strong>Aviso importante:</strong> Esta herramienta ofrece predicciones estadísticas generadas por inteligencia artificial con fines exclusivamente informativos y de entretenimiento.
+      <strong>No constituye un consejo, recomendación ni incentivo para realizar apuestas deportivas.</strong>
+      Las predicciones son estimaciones basadas en modelos estadísticos y no representan una certeza sobre ningún resultado real.
+      Cualquier decisión de apuesta que el usuario desee tomar es de su <strong>exclusiva responsabilidad.</strong>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    Predictor Mundial 2026 · Powered by <span>Claude AI</span> · Solo con fines informativos y de entretenimiento
+  </footer>
+
+</body>
+</html>
